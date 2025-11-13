@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern portfolio design system with warm beige/brown aesthetic */
+
+@layer base {
+  :root {
+    /* Warm beige background palette */
+    --background: 35 25% 92%;
+    --foreground: 25 30% 15%;
+
+    /* Card styling with subtle warmth */
+    --card: 35 20% 95%;
+    --card-foreground: 25 30% 15%;
+
+    /* Popover components */
+    --popover: 35 20% 95%;
+    --popover-foreground: 25 30% 15%;
+
+    /* Primary brown accent colors */
+    --primary: 25 40% 25%;
+    --primary-foreground: 35 20% 95%;
+
+    /* Secondary warm beige */
+    --secondary: 35 15% 85%;
+    --secondary-foreground: 25 40% 25%;
+
+    /* Muted colors for subtle text */
+    --muted: 35 12% 88%;
+    --muted-foreground: 25 25% 45%;
+
+    /* Accent colors */
+    --accent: 30 30% 75%;
+    --accent-foreground: 25 40% 25%;
+
+    /* Status colors */
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 35 20% 95%;
+
+    /* Border and input styling */
+    --border: 35 15% 82%;
+    --input: 35 15% 82%;
+    --ring: 25 40% 25%;
+
+    --radius: 0.75rem;
+
+    /* Custom design tokens for portfolio */
+    --warm-gradient: linear-gradient(135deg, hsl(35 25% 92%), hsl(30 20% 88%));
+    --brown-gradient: linear-gradient(135deg, hsl(25 40% 25%), hsl(20 45% 20%));
+    --soft-shadow: 0 8px 32px hsl(25 30% 15% / 0.08);
+    --hover-shadow: 0 12px 40px hsl(25 30% 15% / 0.12);
+    --glow-shadow: 0 0 40px hsl(30 30% 75% / 0.3);
+    
+    /* Smooth transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    /* Dark mode with warm brown tones */
+    --background: 25 35% 8%;
+    --foreground: 35 25% 92%;
+
+    --card: 25 30% 12%;
+    --card-foreground: 35 25% 92%;
+
+    --popover: 25 30% 12%;
+    --popover-foreground: 35 25% 92%;
+
+    --primary: 35 25% 85%;
+    --primary-foreground: 25 35% 8%;
+
+    --secondary: 25 25% 18%;
+    --secondary-foreground: 35 25% 85%;
+
+    --muted: 25 20% 15%;
+    --muted-foreground: 35 15% 65%;
+
+    --accent: 30 25% 55%;
+    --accent-foreground: 25 35% 8%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 35 25% 92%;
+
+    --border: 25 20% 20%;
+    --input: 25 20% 20%;
+    --ring: 35 25% 85%;
+
+    /* Dark mode gradients and shadows */
+    --warm-gradient: linear-gradient(135deg, hsl(25 35% 8%), hsl(20 30% 12%));
+    --brown-gradient: linear-gradient(135deg, hsl(35 25% 85%), hsl(30 30% 75%));
+    --soft-shadow: 0 8px 32px hsl(0 0% 0% / 0.3);
+    --hover-shadow: 0 12px 40px hsl(0 0% 0% / 0.4);
+    --glow-shadow: 0 0 40px hsl(30 25% 55% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: var(--warm-gradient);
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Portfolio specific components */
+  .portfolio-card {
+    @apply bg-card border border-border rounded-2xl p-6;
+    box-shadow: var(--soft-shadow);
+    transition: var(--transition-smooth);
+  }
+
+  .portfolio-card:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--hover-shadow);
+  }
+
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 py-20;
+  }
+
+  .gradient-text {
+    background: var(--brown-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-button {
+    @apply bg-primary text-primary-foreground px-8 py-4 rounded-full font-medium;
+    box-shadow: var(--soft-shadow);
+    transition: var(--transition-bounce);
+  }
+
+  .hero-button:hover {
+    @apply -translate-y-0.5;
+    box-shadow: var(--hover-shadow);
+  }
+}
